@@ -1,5 +1,7 @@
 # Plain AEO Audit
 
+**Live:** [aeo-audit-tool-black.vercel.app](https://aeo-audit-tool-black.vercel.app/)
+
 ## What It Does
 Fires real buying-intent queries at Tavily's AI search engine, scores how often a company surfaces against its named competitors, then uses Claude to turn the results into a content-gap list and an executable 90-day growth plan — rendered as a single, shareable HTML report.
 
