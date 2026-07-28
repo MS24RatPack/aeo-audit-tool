@@ -6,9 +6,12 @@ Fires real buying-intent queries at Tavily's AI search engine, scores how often 
 ## Why It Is Useful
 AEO (Answer Engine Optimization) — how a company shows up in ChatGPT, Perplexity, and AI Overviews — is becoming a real inbound channel for B2B software, but most teams have no visibility into it. This tool answers "where do we stand, and what do we do about it" with live data instead of guesswork, in the same format a growth or content team could act on Monday morning.
 
+The repo root (`index.html`) is a pre-generated static report, deployable as-is (e.g. on Vercel). The `generator/` folder is the Python tool that produces it.
+
 ## How To Run It
 1. Install dependencies:
    ```bash
+   cd generator
    pip install -r requirements.txt
    ```
 2. Copy `.env.example` to `.env` and add your keys:
@@ -21,12 +24,12 @@ AEO (Answer Engine Optimization) — how a company shows up in ChatGPT, Perplexi
    ```bash
    python audit.py --config examples/plain.json
    ```
-4. Open the generated `index.html` in a browser.
+   This writes `index.html` at the repo root by default.
 
 ### Auditing a different company
 Copy `examples/plain.json`, fill in `company`, `icp`, `urls` (site pages to scrape for existing content), `competitors`, and 15-20 `queries` a real buyer would type, then run:
 ```bash
-python audit.py --config examples/your-company.json --output your-report.html
+python audit.py --config examples/your-company.json --output ../your-report.html
 ```
 
 ## Stack

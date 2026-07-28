@@ -8,6 +8,9 @@ and an executable 90-day plan. Renders everything to a single HTML report.
 Usage:
     python3 audit.py --config examples/plain.json
     python3 audit.py --config examples/plain.json --output report.html
+
+By default, output is written to index.html at the repo root (one level up
+from this file) so it can be served directly as a static site (e.g. Vercel).
 """
 
 import os
@@ -568,7 +571,8 @@ def main():
     # Build + save HTML
     print("Building HTML report...")
     html = build_html(company, total_scores, target_rate, target_appearances, gaps, plan, len(queries))
-    output = args.output or os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    output = args.output or os.path.join(repo_root, "index.html")
     with open(output, "w", encoding="utf-8") as f:
         f.write(html)
 
