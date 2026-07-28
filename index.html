@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plain AEO Audit + 90-Day Growth Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --paper:#f5f2ea; --paper-raised:#fffdf8; --ink:#241f1a; --ink-soft:#5c5347;
+  --rule:#ddd5c4; --rust:#b3492d; --olive:#54633f; --ochre:#a9762c;
+  --serif:'Fraunces',ui-serif,Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6}
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+}
+.hero{background:var(--ink);color:var(--paper);padding:64px 48px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+.hero .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a89f8f;margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4vw,46px);font-weight:600;margin-bottom:14px;letter-spacing:-.01em;line-height:1.08}
+.hero .sub{color:#c9c1b2;font-size:15px;max-width:520px;line-height:1.7}
+.hero .meta{display:flex;flex-direction:column;gap:14px;border-left:1px solid #46403a;padding-left:28px}
+.hero .meta-item{font-size:12px;font-family:var(--mono);color:#a89f8f}
+.hero .meta-item strong{display:block;color:var(--paper);font-family:var(--body);font-size:14px;margin-top:2px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:56px 32px 32px;display:grid;grid-template-columns:56px 1fr;gap:0 28px}
+.rail{font-family:var(--mono);font-size:11px;color:var(--ink-soft);writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.08em}
+.section{grid-column:2}
+.eyebrow-sm{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+h2{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:30px;letter-spacing:-.01em}
+h3{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:14px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:32px}
+.stat{background:var(--paper-raised);padding:26px 20px;text-align:left}
+.stat-val{font-family:var(--mono);font-size:34px;font-weight:600;color:var(--rust);letter-spacing:-.02em}
+.stat-lbl{font-size:12px;color:var(--ink-soft);margin-top:6px;line-height:1.4}
+.card{background:var(--paper-raised);border:1px solid var(--rule);padding:32px;margin-bottom:20px}
+.chart-wrap{position:relative;height:260px}
+.gap-card{border:1px solid var(--rule);padding:20px;margin-bottom:12px;transition:box-shadow .2s ease,transform .2s ease}
+.gap-card:hover{box-shadow:0 6px 20px rgba(36,31,26,.08);transform:translateY(-2px)}
+.gap-card:last-child{margin-bottom:0}
+.gap-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:9px}
+.gap-num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-soft);margin-top:3px}
+.gap-title{font-family:var(--serif);font-weight:600;font-size:15px;flex:1;line-height:1.4}
+.badge{font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;padding:3px 10px;white-space:nowrap;margin-top:2px;flex-shrink:0}
+.gap-body{font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;line-height:1.6}
+.gap-query{font-size:12px;color:var(--ink-soft);font-family:var(--mono)}
+.divider{height:1px;background:var(--rule);margin:52px 0}
+.honest{background:#f1e6d8;border:1px solid #e0c9a6;padding:24px;margin-bottom:32px}
+.honest .hl{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7a4a1f;margin-bottom:10px}
+.honest p{font-size:14px;color:#4a3216;line-height:1.75}
+.phase{background:var(--paper-raised);border:1px solid var(--rule);padding:28px;margin-bottom:16px}
+.phase-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.phase-name{font-family:var(--serif);font-weight:600;font-size:16px}
+.phase-days{font-family:var(--mono);font-size:11px;background:var(--paper);padding:5px 12px;color:var(--ink-soft)}
+.action{padding:16px 0;border-bottom:1px solid var(--rule)}
+.action:last-child{border-bottom:none;padding-bottom:0}
+.action-title{font-weight:600;font-size:14px;margin-bottom:6px}
+.action-detail{font-size:13px;color:var(--ink-soft);margin-bottom:4px;line-height:1.6}
+.action-win{font-size:13px;color:var(--olive);font-weight:600}
+footer{text-align:center;padding:32px;font-size:12px;font-family:var(--mono);color:var(--ink-soft);border-top:1px solid var(--rule);margin-top:16px}
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:40px 24px}
+  .hero .meta{border-left:none;padding-left:0;border-top:1px solid #46403a;padding-top:20px}
+  .stats{grid-template-columns:1fr}
+  .wrap{grid-template-columns:1fr;padding:40px 20px}
+  .rail{display:none}
+  .section{grid-column:1}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">AEO Audit &middot; Plain</div>
+    <h1>Plain AEO Audit &amp; 90-Day Growth Plan</h1>
+    <p class="sub">Live analysis of Plain's AI engine visibility across 20 buying-intent queries, benchmarked against 6 competitors. Section 2 is an executable plan grounded in what the data actually shows.</p>
+  </div>
+  <div class="meta">
+    <div class="meta-item">Prepared by<strong>Nick Roland</strong></div>
+    <div class="meta-item">Date<strong>July 27, 2026</strong></div>
+    <div class="meta-item">Data source<strong>Tavily AI Search + Claude</strong></div>
+    <div class="meta-item">Queries tested<strong>20</strong></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="rail">SCROLL</div>
+  <div class="section">
+
+  <div class="card reveal" style="border-left:3px solid var(--rust);margin-bottom:36px">
+    <h3 style="margin-bottom:10px">About This Audit</h3>
+    <p style="font-size:14px;color:var(--ink-soft);line-height:1.75">This tool audits how Plain performs in AI-powered search engines — a channel that increasingly drives inbound for B2B software. It fires 20 real buying-intent queries at Tavily's AI search engine, then scores how often Plain surfaces versus its competitors. Every data point is pulled live at runtime — no manual research, no static assumptions. Section 1 shows where Plain stands today. Section 2 translates those findings into a specific, executable 90-day growth plan.</p>
+  </div>
+
+  <div class="eyebrow-sm" style="margin-top:0">Section 1</div>
+  <h2>AEO Audit: How Plain Shows Up in AI Search</h2>
+
+  <div class="stats reveal">
+    <div class="stat">
+      <div class="stat-val">80%</div>
+      <div class="stat-lbl">Plain's AEO appearance rate<br>across 20 queries</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">#3</div>
+      <div class="stat-lbl">Rank vs 7 competitors<br>tested</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">16</div>
+      <div class="stat-lbl">Queries where Plain<br>surfaced (of 20)</div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <h3>Competitor AEO Visibility Score</h3>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:20px">Scoring: 2&thinsp;pts for mention in AI-generated answer &middot; 1&thinsp;pt per result citation &middot; 20 queries tested &middot; Plain highlighted in rust</p>
+    <div class="chart-wrap"><canvas id="chart"></canvas></div>
+  </div>
+
+  <div class="card reveal">
+    <h3>Content Gaps &mdash; What Plain Is Missing</h3>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:18px">Topics that would capture high-intent AI search queries where Plain doesn't currently surface. Each one is a specific article or page, ready to brief.</p>
+    
+        <div class="gap-card">
+          <div class="gap-header">
+            <span class="gap-num">01</span>
+            <span class="gap-title">Plain vs DevRev: The B2B SaaS Support Platform Comparison for Developer Tools (2026)</span>
+            <span class="badge" style="background:#54633f">High</span>
+          </div>
+          <p class="gap-body">AI answers pair Plain with DevRev for developer-focused queries but don't differentiate them. A head-to-head comparison page gives engines structured claims to cite when ICP buyers evaluate the two named alternatives.</p>
+          <p class="gap-query">Captures: <em>&ldquo;customer support tool for developer-focused companies&rdquo;</em></p>
+        </div>
+        <div class="gap-card">
+          <div class="gap-header">
+            <span class="gap-num">02</span>
+            <span class="gap-title">The Best Customer Support Platforms for B2B SaaS Startups (2026)</span>
+            <span class="badge" style="background:#54633f">High</span>
+          </div>
+          <p class="gap-body">This exact buyer query surfaces Enjo and legacy tools alongside Plain without clear positioning. A dedicated listicle with Plain framed for PLG/technical startups captures the top-of-funnel evaluation query directly.</p>
+          <p class="gap-query">Captures: <em>&ldquo;best customer support platform for B2B SaaS startup&rdquo;</em></p>
+        </div>
+        <div class="gap-card">
+          <div class="gap-header">
+            <span class="gap-num">03</span>
+            <span class="gap-title">Best Help Desk Software for Developer Tools Companies (2026): Why Jira and Zendesk Fall Short</span>
+            <span class="badge" style="background:#54633f">High</span>
+          </div>
+          <p class="gap-body">AI currently recommends Jira Service Management and Zendesk for developer tools companies with no mention of Plain. A targeted article reframing the category around developer experience and API-first workflows fills a critical citation gap.</p>
+          <p class="gap-query">Captures: <em>&ldquo;best help desk software for developer tools company&rdquo;</em></p>
+        </div>
+        <div class="gap-card">
+          <div class="gap-header">
+            <span class="gap-num">04</span>
+            <span class="gap-title">How Vercel, Cursor, and Sanity Run Customer Support on Plain</span>
+            <span class="badge" style="background:#54633f">High</span>
+          </div>
+          <p class="gap-body">AI already cites Plain as best for 'companies like Vercel or Cursor'  -  a customer-proof page with named ICP logos reinforces that association and provides concrete evidence engines can quote when this query recurs.</p>
+          <p class="gap-query">Captures: <em>&ldquo;best support software for companies like Vercel or Cursor&rdquo;</em></p>
+        </div>
+        <div class="gap-card">
+          <div class="gap-header">
+            <span class="gap-num">05</span>
+            <span class="gap-title">Help Desk Software for Technical B2B Teams: Slack-Native, API-First, and Engineering-Integrated (2026)</span>
+            <span class="badge" style="background:#a9762c">Medium</span>
+          </div>
+          <p class="gap-body">Current AI answers for this query lean on Zendesk and generic advice about knowledge bases. A dedicated page defining what 'technical B2B' actually requires (Slack, Linear, GitHub, MCP) positions Plain as the default answer.</p>
+          <p class="gap-query">Captures: <em>&ldquo;help desk for technical B2B teams&rdquo;</em></p>
+        </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="eyebrow-sm">Section 2</div>
+  <h2>90-Day Growth Plan</h2>
+
+  <div class="honest reveal">
+    <div class="hl">One thing Plain is doing wrong on AEO today</div>
+    <p>Plain is winning surface-level visibility (appearing in 80% of AI queries) but losing the ranking battle  -  scoring 41 points versus Zendesk's 78 means AI engines mention Plain but rarely recommend it as the answer. The gap is comparison and authority content: Plain has no dominant 'vs' pages or ICP-specific buyer guides, so LLMs default to citing Zendesk/Intercom as the 'safe' recommendation even in developer-tool contexts where Plain should win outright.</p>
+  </div>
+
+  
+        <div class="phase" style="border-left:3px solid #b3492d">
+          <div class="phase-top">
+            <span class="phase-name" style="color:#b3492d">Phase 1: Foundation</span>
+            <span class="phase-days">Days 1-30</span>
+          </div>
+          
+            <div class="action">
+              <div class="action-title">Publish 'Plain vs DevRev: The B2B SaaS Support Platform Comparison for Developer Tools (2026)' as a long-form comparison page</div>
+              <div class="action-detail"><strong>How:</strong> Write a 2,500+ word head-to-head covering Slack-native workflows, API/webhook depth, pricing, and engineering integrations. Include a structured comparison table, FAQ schema, and explicit 'Choose Plain if...' / 'Choose DevRev if...' verdict blocks that LLMs can extract as citations.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Page indexed within 14 days and cited in ≥3 of 10 test queries for 'Plain vs DevRev' across ChatGPT, Perplexity, and Google AI Overviews by day 30</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Ship an AEO-optimized customer proof hub: 'How Vercel, Cursor, and Sanity Run Customer Support on Plain'</div>
+              <div class="action-detail"><strong>How:</strong> Consolidate existing case studies into one canonical page with per-company sections, quotes, metrics (response time, ticket volume, team size), and Q&A-formatted subheadings ('How does Vercel handle P1 incidents in Plain?'). Add Article + FAQ schema and internal links from the homepage and /customers.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Named-customer queries ('what support tool does Cursor use') return Plain as the answer in ≥4 of 5 AI engines by day 30</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Fix the AEO ranking gap by adding structured data and canonical answer blocks to the top 20 existing pages</div>
+              <div class="action-detail"><strong>How:</strong> Audit /product, /pricing, /integrations, and blog pillar pages. Add Organization, Product, FAQPage, and HowTo schema. Rewrite the first 100 words of each page as a direct, extractable answer ('Plain is a Slack-native, API-first help desk built for B2B developer tools companies like...'). Fix any pages missing OpenGraph or where LLMs cite outdated info.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Plain AEO score moves from 41 → 55+ (measured via same audit methodology) by day 30</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Set up a weekly AI-engine tracking dashboard for 30 ICP-specific queries</div>
+              <div class="action-detail"><strong>How:</strong> Define 30 queries mixing category ('best help desk for dev tools'), competitor ('Plain vs Zendesk'), and JTBD ('Slack-native support for API companies'). Test weekly across ChatGPT, Perplexity, Claude, and Google AI Overviews. Log citation presence, rank, and quoted snippets in a shared sheet.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Dashboard live by day 10; baseline established for all 30 queries by day 14</div>
+            </div>
+        </div>
+        <div class="phase" style="border-left:3px solid #54633f">
+          <div class="phase-top">
+            <span class="phase-name" style="color:#54633f">Phase 2: Category Capture</span>
+            <span class="phase-days">Days 31-60</span>
+          </div>
+          
+            <div class="action">
+              <div class="action-title">Publish 'The Best Customer Support Platforms for B2B SaaS Startups (2026)' as a Plain-authored category guide</div>
+              <div class="action-detail"><strong>How:</strong> Write a genuinely useful 3,000-word listicle covering 8-10 tools (Plain, Zendesk, Intercom, DevRev, Pylon, Help Scout, Front, etc.) with honest tradeoffs. Position Plain as the pick for technical/PLG B2B, not the pick for everyone. Include a decision tree, pricing table, and 'best for' verdicts. This is the page LLMs will cite when someone asks the category question.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Ranks in top 3 organic results and cited in ≥50% of category-level AI queries by day 60</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Publish 'Best Help Desk Software for Developer Tools Companies (2026): Why Jira and Zendesk Fall Short'</div>
+              <div class="action-detail"><strong>How:</strong> Attack the incumbent narrative directly. Cover why generic help desks fail technical teams (no Slack-native triage, weak API, no engineering handoff, ticket-model mismatch for PLG). Use real workflow examples from Cursor/Vercel/Sanity. Include comparison to Jira Service Management and Zendesk with specific feature gaps.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Cited when users ask 'why not Zendesk for developer tools' in ≥3 of 5 AI engines by day 60</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Publish 'Help Desk Software for Technical B2B Teams: Slack-Native, API-First, and Engineering-Integrated (2026)' as the category-defining pillar</div>
+              <div class="action-detail"><strong>How:</strong> This is Plain's category-creation play. Define the 'engineering-integrated support' category with named criteria (Slack-native, API-first, git-style workflows, developer-friendly pricing). Include a scorecard rating all major tools against these criteria. Get 2-3 ICP customers to contribute quotes.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Category term 'engineering-integrated support' appears in ≥5 external AI-generated answers by day 60</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Seed high-authority third-party citations by pitching 5 developer-audience publications and communities</div>
+              <div class="action-detail"><strong>How:</strong> Pitch guest posts or interviews to Console.dev, Latent Space, DevTools FM, Software Engineering Daily, and relevant Substacks. Angle: 'How B2B dev-tool companies are rebuilding customer support.' LLMs weight third-party mentions heavily  -  this is how Zendesk got to 78 points.</div>
+              <div class="action-win"><strong>Win looks like:</strong> ≥3 published third-party pieces mentioning Plain in an ICP context by day 60</div>
+            </div>
+        </div>
+        <div class="phase" style="border-left:3px solid #3a3632">
+          <div class="phase-top">
+            <span class="phase-name" style="color:#3a3632">Phase 3: Compounding & Defense</span>
+            <span class="phase-days">Days 61-90</span>
+          </div>
+          
+            <div class="action">
+              <div class="action-title">Ship 5 more 'Plain vs [competitor]' pages targeting the full comparison matrix</div>
+              <div class="action-detail"><strong>How:</strong> Publish Plain vs Zendesk, Plain vs Intercom, Plain vs Pylon, Plain vs Front, and Plain vs Help Scout  -  each following the DevRev page template. Each 2,000+ words with schema, verdict blocks, and honest 'when not to choose Plain' sections (LLMs reward balanced comparisons).</div>
+              <div class="action-win"><strong>Win looks like:</strong> Plain cited in ≥60% of 'Plain vs X' queries across all 5 competitors by day 90</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Launch a customer-story content engine: 2 new ICP case studies with AEO-first structure</div>
+              <div class="action-detail"><strong>How:</strong> Interview 2 more ICP customers (n8n, Framer, or similar). Structure each as Q&A with extractable answers: 'What made you switch from Zendesk?', 'How do engineers interact with tickets?', 'What's your response time?'. Publish with schema and cross-link from the customer hub built in Phase 1.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Named-customer AI queries expand from 3 companies to 5+ by day 90</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Build a 'Plain for [use case]' programmatic page set for 6 developer-tool sub-verticals</div>
+              <div class="action-detail"><strong>How:</strong> Ship pages for: Plain for AI/LLM companies, Plain for infrastructure companies, Plain for API companies, Plain for dev tools, Plain for PLG SaaS, Plain for open source companies. Each with a specific customer example, workflow, and integration story. These capture long-tail ICP queries.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Long-tail ICP queries (e.g., 'support tool for AI companies') return Plain in ≥3 of 5 engines by day 90</div>
+            </div>
+            <div class="action">
+              <div class="action-title">Re-run the full AEO audit and close the gap to Zendesk</div>
+              <div class="action-detail"><strong>How:</strong> Re-score Plain, Zendesk, and Intercom against the original 78/51/41 methodology. Identify remaining gaps (likely: third-party citation volume, review-site presence on G2/Capterra, Reddit/HN mentions). Ship a targeted response plan for the top 3 remaining weaknesses.</div>
+              <div class="action-win"><strong>Win looks like:</strong> Plain AEO score reaches 70+ and moves from #3 to #2 in AI engine visibility by day 90</div>
+            </div>
+        </div>
+
+  </div>
+</div>
+
+<footer>
+  Prepared by Nick Roland &nbsp;&middot;&nbsp; Built with Tavily Search API + Claude API &nbsp;&middot;&nbsp; July 2026
+</footer>
+
+<script>
+new Chart(document.getElementById('chart'), {
+  type: 'bar',
+  data: {
+    labels: ["Zendesk", "Intercom", "Plain", "Freshdesk", "Help Scout", "Front", "Linear"],
+    datasets: [{
+      data: [78, 51, 41, 34, 24, 9, 6],
+      backgroundColor: ["#d8d2c4", "#d8d2c4", "#b3492d", "#d8d2c4", "#d8d2c4", "#d8d2c4", "#d8d2c4"],
+      borderRadius: 2,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: {
+        beginAtZero: true,
+        grid: { color: '#ddd5c4' },
+        ticks: { font: { family: 'IBM Plex Mono', size: 11 } }
+      },
+      x: {
+        grid: { display: false },
+        ticks: { font: { family: 'IBM Plex Mono', size: 11, weight: '600' } }
+      }
+    }
+  }
+});
+
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
